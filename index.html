@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanguine Premium Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <main class="app-grid">
+      <section class="calculator-panel glass-card">
+        <header class="panel-top">
+          <div class="panel-title-empty"></div>
+          <button id="historyToggle" class="history-pill" type="button">Calculation History</button>
+        </header>
+
+        <div class="display-panel">
+          <div class="display-expression" id="expressionDisplay">0</div>
+          <div class="display-divider"></div>
+          <div class="display-result" id="resultPreview">Ready for calculations</div>
+          <p class="display-subtext" id="displayInfo">Use the keypad to enter calculations.</p>
+        </div>
+
+        <div class="keypad-panel">
+          <div class="keypad-grid" id="calculatorKeys">
+            <button type="button" class="calc-button accent" data-action="clear">AC</button>
+            <button type="button" class="calc-button secondary" data-action="delete">⌫</button>
+            <button type="button" class="calc-button secondary" data-action="percent">%</button>
+            <button type="button" class="calc-button operator" data-value="÷">÷</button>
+
+            <button type="button" class="calc-button" data-value="7">7</button>
+            <button type="button" class="calc-button" data-value="8">8</button>
+            <button type="button" class="calc-button" data-value="9">9</button>
+            <button type="button" class="calc-button operator" data-value="×">×</button>
+
+            <button type="button" class="calc-button" data-value="4">4</button>
+            <button type="button" class="calc-button" data-value="5">5</button>
+            <button type="button" class="calc-button" data-value="6">6</button>
+            <button type="button" class="calc-button operator" data-value="-">-</button>
+
+            <button type="button" class="calc-button" data-value="1">1</button>
+            <button type="button" class="calc-button" data-value="2">2</button>
+            <button type="button" class="calc-button" data-value="3">3</button>
+            <button type="button" class="calc-button operator" data-value="+">+</button>
+
+            <button type="button" class="calc-button zero" data-value="0">0</button>
+            <button type="button" class="calc-button" data-value=".">.</button>
+            <button type="button" class="calc-button equal" data-action="calculate">=</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="historyModal" class="history-modal-overlay hidden">
+    <div class="history-modal glass-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Calculation History</p>
+          <h2>All entries</h2>
+        </div>
+        <button id="historyModalClose" class="modal-close" type="button">Close</button>
+      </div>
+      <div class="modal-actions">
+        <button id="historyModalClear" class="text-button" type="button">Clear History</button>
+      </div>
+      <div class="modal-history-list" id="historyModalList"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
